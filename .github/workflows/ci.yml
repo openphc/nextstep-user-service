@@ -1,0 +1,26 @@
+# Both jobs are skipped while the repo has no pom.xml, so a new empty repo shows no red build.
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+  packages: write
+jobs:
+  test:
+    if: ${{ hashFiles('pom.xml') != '' }}      # skipped until the repo has code
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: "25", cache: maven}
+      - run: mvn -B verify
+  image:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    uses: openphc/nextstep-deploy/.github/workflows/build-image.yml@main
+    with:
+      image: nextstep-user-service
+    secrets:
+      DEPLOY_REPO_TOKEN: ${{ secrets.DEPLOY_REPO_TOKEN }}

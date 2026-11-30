@@ -1,0 +1,16 @@
+# build
+target/
+*.class
+*.jar
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
+# local config and secrets: never commit these (the repo is public)
+.env
+*.env
+application-local.yml
+application-local.properties
+*.pem
+*.key
