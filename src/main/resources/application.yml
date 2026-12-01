@@ -1,0 +1,18 @@
+# Environment-specific values come from env vars. Never put secrets here: the repo is public.
+spring:
+  application:
+    name: nextstep-user-service
+
+server:
+  port: 8080
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true   # /actuator/health/liveness and /readiness for k8s
