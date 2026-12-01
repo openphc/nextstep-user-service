@@ -2,6 +2,15 @@
 spring:
   application:
     name: nextstep-user-service
+  # The JWT signing key and OTP HMAC secret are files from a Kubernetes Secret (OPHC-185), not env vars.
+  # The path below the mount is the property name: mount them as
+  #   /run/secrets/nextstep/auth/jwt-signing-jwk  and  /run/secrets/nextstep/auth/otp-hmac-secret
+  config:
+    import: optional:configtree:/run/secrets/
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:nextstep}
+    username: ${DB_USER:nextstep_app}
+    password: ${DB_PASSWORD:}
 
 server:
   port: 8080
@@ -16,3 +25,22 @@ management:
     health:
       probes:
         enabled: true   # /actuator/health/liveness and /readiness for k8s
+
+nextstep:
+  auth:
+    issuer: https://nextstep.openphc.org/user-service
+    audience: nextstep
+    # Only the fixed-OTP stub exists until notification-service sends OTPs (OPHC-90).
+    # The service refuses to start with the stub outside the "dev" profile.
+    otp-stub: false
+    # jwt-signing-jwk:   private EC P-256 JWK as JSON, with "kid" (file in the secret mount)
+    # otp-hmac-secret:   at least 32 random characters (file in the secret mount)
+
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+nextstep:
+  auth:
+    otp-stub: true

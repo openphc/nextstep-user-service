@@ -25,7 +25,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: "25", cache: maven}
+      # Tests run on the real schema, pinned so a schema change is a deliberate bump here.
+      - uses: actions/checkout@v4
+        with:
+          repository: openphc/nextstep-database
+          ref: 7f825636b439c5aa8cc7e5d50214824d79b1f1eb
+          path: nextstep-database
       - run: mvn -B verify
+        env:
+          NEXTSTEP_DATABASE_DIR: nextstep-database/v0.5
   image:
     needs: [detect, test]
     if: needs.detect.outputs.code == 'true' && github.event_name == 'push' && github.ref == 'refs/heads/main'
