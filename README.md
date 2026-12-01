@@ -2,7 +2,7 @@
 
 `user-service` of Next Step, the care-navigation app for the OpenPHC pilot (HRP and NCD, Ballabhgarh). Java 25 and Spring Boot.
 
-**Status:** not started, no code yet. This repo has its structure, CI and Dockerfile ready; the first commit of code makes CI build and deploy it.
+**Status:** service skeleton (OPHC-125): Java 25, Spring Boot 4.2, health probes on `/actuator/health/liveness` and `/readiness`. OTP login APIs come in the next PR; values on [Auth: login, OTP and tokens](https://mdtlabs.atlassian.net/wiki/spaces/OpenPHC/pages/822902789/Auth+login+OTP+and+tokens).
 
 ## What it does
 
